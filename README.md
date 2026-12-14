@@ -20,6 +20,12 @@ The hero offer ("30% off your first order on WhatsApp") is controlled from Verce
 3. Deployments → latest → ⋯ → Redeploy (takes about a minute)
 Delete the variable to go back to the default offer.
 
+### Share preview (WhatsApp, Facebook, Instagram DMs)
+The preview image is `app/opengraph-image.jpg` (1200x630 JPG, ~100 KB). To change it, replace that file
+(and `app/twitter-image.jpg`) with another 1200x630 JPG under 300 KB, and redeploy.
+WhatsApp caches previews per link for a while. To test a fresh preview, share the link with something
+added to the end, e.g. `https://thesoyachaapco.in/?v=2`. Facebook's Sharing Debugger can force a refresh.
+
 ### Adding dish photos
 1. Put photos in `public/images/dishes/` (WebP or JPG, about 1200 px wide, landscape 4:3 works best)
 2. In `app/config.ts`, set the dish's `image`, e.g. `image: "/images/dishes/afghani-tikka.webp"`

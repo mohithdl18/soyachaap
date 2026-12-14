@@ -2,8 +2,16 @@
 //  Edit these before going live.
 // ─────────────────────────────────────────────────────────────
 
-/** Public address of this website (used for SEO: sitemap, share previews, schema). */
-export const SITE_URL = "https://thesoyachaapco.in";
+/**
+ * Public address of this website (SEO, sitemap, WhatsApp/Facebook share previews).
+ * On Vercel this automatically uses the project's live production domain
+ * (your custom domain once it's connected, otherwise the .vercel.app address),
+ * so share previews always point at a URL that actually works.
+ */
+const DEFAULT_SITE_URL = "https://thesoyachaapco.in";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : DEFAULT_SITE_URL);
 
 /**
  * RED "ORDER ONLINE" buttons go here.
@@ -63,10 +71,12 @@ export const CONTACT = {
   /** Map pin of the outlet */
   lat: 12.8846,
   lng: 77.5912,
-  /** "Get directions" opens Google Maps navigation to the pin */
+  /** The restaurant's Google Maps place link ("Open in Google Maps", reviews) */
+  mapsPlaceUrl: "https://maps.app.goo.gl/K4YEQeqMLiqMo1xN6",
+  /** "Get directions" starts Google Maps navigation to the pin */
   mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=12.8846,77.5912",
   /** Google listing (for "Read all reviews on Google") */
-  googleListingUrl: "https://www.google.com/maps/search/?api=1&query=The+Soya+Chaap+Co.+Bannerghatta+Road+Bengaluru",
+  googleListingUrl: "https://maps.app.goo.gl/K4YEQeqMLiqMo1xN6",
   hours: [
     { label: "Dine-in", time: "12 Noon to 11 PM" },
     { label: "Delivery", time: "11:30 AM to 12:45 AM" },

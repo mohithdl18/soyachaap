@@ -15,9 +15,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/" },
-  // share image: app/opengraph-image.jpg (1200x630) is picked up automatically
+  // share image: app/opengraph-image.jpg (1200x630, ~100 KB JPG) is picked up automatically,
+  // with width/height/type/alt tags, as an absolute URL WhatsApp can fetch
   openGraph: {
     type: "website",
+    url: "/",
     locale: "en_IN",
     siteName: "The Soya Chaap Co.",
     title: "The Soya Chaap Co. | Order Online",

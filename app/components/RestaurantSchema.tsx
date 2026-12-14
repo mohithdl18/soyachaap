@@ -9,7 +9,7 @@ export default function RestaurantSchema() {
     "@id": `${SITE_URL}/#restaurant`,
     name: BRAND.name,
     url: SITE_URL,
-    image: [`${SITE_URL}/images/skewer-fire.webp`, `${SITE_URL}/images/skewer-coals.webp`],
+    image: [`${SITE_URL}/opengraph-image.jpg`, `${SITE_URL}/images/skewer-fire.webp`],
     logo: `${SITE_URL}/images/logo-white.png`,
     description:
       "Pure vegetarian North Indian restaurant specialising in tandoor-charred soya chaap, with vegan and Jain options and garden seating.",
@@ -25,7 +25,7 @@ export default function RestaurantSchema() {
       addressCountry: "IN",
     },
     geo: { "@type": "GeoCoordinates", latitude: CONTACT.lat, longitude: CONTACT.lng },
-    hasMap: CONTACT.mapsUrl,
+    hasMap: CONTACT.mapsPlaceUrl,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

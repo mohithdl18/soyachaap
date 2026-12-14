@@ -17,7 +17,7 @@ export default function Reviews() {
   return (
     <section id="reviews" className="relative overflow-hidden bg-chaap-red px-5 py-20 text-cream lg:px-[6vw] lg:py-28">
       {/* giant quote mark */}
-      <svg aria-hidden viewBox="0 0 64 48" className="pointer-events-none absolute -right-4 top-8 w-[13rem] fill-black/10 lg:right-[4vw] lg:top-14 lg:w-[20rem]">
+      <svg aria-hidden viewBox="0 0 64 48" className="pointer-events-none absolute -right-4 top-8 w-[13rem] fill-black/[0.07] lg:right-[4vw] lg:top-14 lg:w-[16rem]">
         <path d="M0 48V29.6C0 12.4 8.6 2.6 25.8 0l2.6 7.4C19.2 9.6 14.8 15 14.6 23.6H27V48H0Zm36.6 0V29.6C36.6 12.4 45.2 2.6 62.4 0L65 7.4c-9.2 2.2-13.6 7.6-13.8 16.2h12.4V48H36.6Z" />
       </svg>
 
@@ -27,10 +27,10 @@ export default function Reviews() {
             <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-cream/80">
               <span className="h-px w-8 bg-cream/80" /> Reviews
             </p>
-            <h2 className="font-display text-[clamp(2.8rem,9vw,6rem)] uppercase leading-[0.95]">
-              Bengaluru&apos;s
+            <h2 className="font-display text-[clamp(2.5rem,7.5vw,4.75rem)] uppercase leading-[0.98]">
+              What Bengaluru
               <br />
-              <span className="text-char">verdict.</span>
+              <span className="text-char">says.</span>
             </h2>
           </div>
 

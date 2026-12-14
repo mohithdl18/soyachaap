@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { BRAND, HERO_RATING, OPEN_IN_NEW_TAB, ORDER_BENEFITS, ORDER_URL, PROOF, WHATSAPP_URL } from "../config";
+import { BRAND, HERO_RATING, OPEN_IN_NEW_TAB, ORDER_BENEFITS, ORDER_URL, PROOF, WHATSAPP_URL, WHATSAPP_VOICE_NOTE } from "../config";
 
 export const linkProps = {
   href: ORDER_URL,
   ...(OPEN_IN_NEW_TAB ? { target: "_blank", rel: "noopener" } : {}),
 };
 
-export const TICKER = ["100% Pure Veg", "Packed with Protein", "Soya Chaap", "Built for Big Hunger", "Vegan & Jain Options", "Hot off the Tandoor", "Order Direct"];
+export const TICKER = ["Since 2021", "Charcoal Tandoor", "Vegan & Jain Options", "Up to 50 g Protein a Plate"];
 
 // Deterministic ember particles (no hydration mismatch)
 const EMBERS = Array.from({ length: 18 }, (_, i) => ({
@@ -51,9 +51,8 @@ export function VegPill() {
 
 export function Check() {
   return (
-    <svg viewBox="0 0 24 24" className="h-[1.05em] w-[1.05em] shrink-0 text-chaap-red" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="11" fill="currentColor" />
-      <path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="h-[1em] w-[1em] shrink-0 text-chaap-red" fill="none" aria-hidden>
+      <path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -61,9 +60,9 @@ export function Check() {
 /** Why order direct (from config) */
 export function Benefits({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-[clamp(0.78rem,3.6vw,0.9rem)] font-semibold text-cream lg:text-[clamp(0.82rem,1.8dvh,0.98rem)] ${className}`}>
+    <ul className={`flex flex-col gap-1.5 text-[clamp(0.82rem,3.7vw,0.92rem)] font-medium text-cream/85 lg:flex-row lg:flex-wrap lg:gap-x-6 lg:text-[clamp(0.85rem,1.75dvh,0.95rem)] ${className}`}>
       {ORDER_BENEFITS.map((b) => (
-        <li key={b} className="flex items-center gap-1.5">
+        <li key={b} className="flex items-center gap-2">
           <Check />
           {b}
         </li>
@@ -75,16 +74,13 @@ export function Benefits({ className = "" }: { className?: string }) {
 /** One line of proof (from config) */
 export function Proof({ className = "", veg = false }: { className?: string; veg?: boolean }) {
   return (
-    <p className={`flex items-center gap-2 whitespace-nowrap text-[clamp(9.5px,2.9vw,11px)] font-semibold uppercase tracking-[0.16em] text-cream/70 lg:text-[11px] lg:tracking-[0.2em] ${className}`}>
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-chaap-red" fill="currentColor" aria-hidden>
-        <path d="M12 2c.5 3.2 3.5 5 3.5 8.6 0 1.4-.5 2.5-1.3 3.3.2-2-1-3.2-2.2-4.4-.3 2.3-2.6 3.3-2.6 6 0 1.4.8 2.6 2 3.3-3.2-.4-5.9-3-5.9-6.6C5.5 7.4 11 6.2 12 2Z" />
-      </svg>
+    <p className={`flex items-center gap-2 whitespace-nowrap text-[clamp(9.5px,2.8vw,10.5px)] font-semibold uppercase tracking-[0.18em] text-cream/45 lg:text-[10.5px] lg:tracking-[0.22em] ${className}`}>
       {PROOF}
       {veg && (
         <>
-          <span className="text-cream/40">·</span>
-          <span className="flex items-center gap-1.5 text-veg-soft">
-            <VegMark className="h-3.5 w-3.5" />
+          <span className="text-cream/25">·</span>
+          <span className="flex items-center gap-1.5 text-veg-soft/90">
+            <VegMark className="h-3 w-3" />
             Veg
           </span>
         </>
@@ -102,29 +98,59 @@ export function ChatIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** WhatsApp chat. "round" = mobile 20% button, "pill" = laptop header. */
-export function WhatsAppButton({ variant, className = "" }: { variant: "round" | "pill"; className?: string }) {
-  const base = "inline-flex shrink-0 items-center justify-center rounded-full bg-whatsapp text-white transition-[transform,background-color] duration-200 hover:bg-whatsapp-dark active:scale-95";
-  if (variant === "round") {
-    return (
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener"
-        aria-label="Order on WhatsApp"
-        className={`${base} aspect-square shadow-[0_10px_28px_-10px_rgba(37,211,102,.7),inset_0_1px_0_rgba(255,255,255,.25)] ${className}`}
-        // same size both ways = a true circle, and matches the slider's height
-        style={{ height: "clamp(3.9rem, 9dvh, 4.5rem)", width: "clamp(3.9rem, 9dvh, 4.5rem)" }}
-      >
-        <ChatIcon className="h-[48%] w-[48%] text-white [&>path:first-child]:fill-white [&>path:last-child]:fill-whatsapp" />
-      </a>
-    );
-  }
+type BtnSize = "xl" | "lg" | "md" | "sm" | "block";
+
+const SIZES: Record<BtnSize, string> = {
+  // laptop hero
+  xl: "h-[clamp(3rem,6.8dvh,4rem)] px-[clamp(1.1rem,1.6vw,1.8rem)] text-[clamp(1rem,2.2dvh,1.45rem)] gap-2.5",
+  // section CTAs
+  lg: "h-14 px-7 text-xl gap-3",
+  // mobile sticky bar
+  md: "h-12 px-3 text-[clamp(0.8rem,3.8vw,1.05rem)] gap-1.5",
+  // laptop top nav
+  sm: "h-10 px-4 text-xs font-semibold !tracking-[0.2em] gap-2",
+  // mobile hero, full width
+  block: "w-full h-[clamp(2.9rem,6.6dvh,3.4rem)] px-5 text-[clamp(1.05rem,4.6vw,1.3rem)] gap-2.5",
+};
+
+/** RED: the only "Order Online" button. Goes to ORDER_URL. */
+export function OrderOnlineButton({ size = "lg", className = "", pulse = false }: { size?: BtnSize; className?: string; pulse?: boolean }) {
   return (
-    <a href={WHATSAPP_URL} target="_blank" rel="noopener" className={`${base} gap-2 px-4 py-2.5 ${className}`}>
-      <ChatIcon className="h-4 w-4 [&>path:first-child]:fill-white [&>path:last-child]:fill-whatsapp" />
-      WhatsApp
+    <a
+      {...linkProps}
+      className={`${pulse ? "cta-pulse " : ""}group inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-chaap-red ${size === "sm" ? "font-sans" : "font-display"} uppercase tracking-wide text-cream transition-colors duration-200 hover:bg-chaap-ember focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cream ${SIZES[size]} ${className}`}
+    >
+      Order Online
+      {size !== "sm" && <Arrow className="h-[0.85em] w-[0.85em] transition-transform group-hover:translate-x-0.5" />}
     </a>
+  );
+}
+
+/** GREEN: the only "Order on WhatsApp" button. Goes to WHATSAPP_URL. */
+export function WhatsAppOrderButton({ size = "lg", className = "" }: { size?: BtnSize; className?: string }) {
+  return (
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener"
+      className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-whatsapp ${size === "sm" ? "font-sans" : "font-display"} uppercase tracking-wide text-white shadow-[inset_0_1px_0_rgba(255,255,255,.22)] transition-[transform,background-color] duration-200 hover:bg-whatsapp-dark active:scale-[.98] ${SIZES[size]} ${className}`}
+    >
+      <ChatIcon className="h-[1.1em] w-[1.1em] shrink-0 [&>path:first-child]:fill-white [&>path:last-child]:fill-whatsapp" />
+      Order on WhatsApp
+    </a>
+  );
+}
+
+/** "Or send a voice note…" line under the green button */
+export function VoiceNote({ className = "" }: { className?: string }) {
+  return (
+    <p className={`flex items-center gap-1.5 text-[clamp(0.74rem,3.3vw,0.82rem)] text-cream/55 lg:text-[clamp(0.76rem,1.55dvh,0.86rem)] ${className}`}>
+      <svg viewBox="0 0 24 24" className="h-[1.05em] w-[1.05em] shrink-0 text-cream/45" fill="none" aria-hidden>
+        <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+        <path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      {WHATSAPP_VOICE_NOTE}
+    </p>
   );
 }
 
@@ -139,24 +165,6 @@ export function Wordmark() {
         priority
         className="h-[clamp(2.6rem,6.4dvh,3.3rem)] w-auto lg:h-[clamp(2.8rem,6.2dvh,3.6rem)]"
       />
-    </a>
-  );
-}
-
-export function OrderButton({ size = "lg" }: { size?: "lg" | "xl" }) {
-  const sizing =
-    size === "xl"
-      ? "w-full justify-between px-6 py-[clamp(0.9rem,2.4dvh,1.25rem)] text-[clamp(1.35rem,3.2dvh,1.75rem)]"
-      : "px-8 py-[clamp(0.85rem,2.2dvh,1.3rem)] text-[clamp(1.3rem,2.6dvh,1.9rem)]";
-  return (
-    <a
-      {...linkProps}
-      className={`cta-pulse group inline-flex shrink-0 items-center gap-4 whitespace-nowrap rounded-full bg-chaap-red font-display uppercase tracking-wide text-cream transition-colors duration-200 hover:bg-chaap-ember focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-cream ${sizing}`}
-    >
-      Order Now
-      <span className="grid h-[1.6em] w-[1.6em] place-items-center rounded-full bg-cream text-chaap-red">
-        <Arrow className="h-[0.9em] w-[0.9em]" />
-      </span>
     </a>
   );
 }
@@ -179,7 +187,7 @@ export function Tile({ src, alt, label, className = "", priority = false, pos = 
 export function Ticker({ className = "", textClass = "text-[clamp(0.95rem,2dvh,1.35rem)]", gap = "px-5" }: { className?: string; textClass?: string; gap?: string }) {
   const row = [...TICKER, ...TICKER];
   return (
-    <a {...linkProps} className={`block overflow-hidden bg-chaap-red text-cream ${className}`} aria-label="Order now">
+    <a {...linkProps} className={`block overflow-hidden bg-chaap-red text-cream ${className}`} aria-label="Order online">
       <div className="marquee flex w-max items-center whitespace-nowrap">
         {[0, 1].map((k) => (
           <div key={k} className="flex items-center" aria-hidden={k === 1}>
@@ -211,18 +219,20 @@ export function Embers() {
 }
 
 
-/** Tilted rating sticker that sits on the bottom-right corner of the headline */
-export function RatingSticker({ className = "" }: { className?: string }) {
+/** Rating tag: five stars, score and count. Sits on the same left edge as the headline. */
+export function RatingTag({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`pointer-events-none inline-flex -rotate-6 items-center gap-1.5 whitespace-nowrap rounded-full bg-cream px-3 py-1.5 font-sans text-chaap-red shadow-[0_10px_24px_-8px_rgba(0,0,0,.7)] ring-2 ring-chaap-red/20 lg:gap-2 lg:px-4 lg:py-2 ${className}`}
-    >
-      <svg viewBox="0 0 24 24" className="h-4 w-4 text-amber-400 lg:h-5 lg:w-5" fill="currentColor" aria-hidden>
-        <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
-      </svg>
-      <span className="text-base font-extrabold leading-none lg:text-xl">{HERO_RATING.rating}</span>
-      <span className="h-3.5 w-px bg-char/20 lg:h-4" />
-      <span className="text-sm font-bold leading-none text-char/60 lg:text-base">{HERO_RATING.count}</span>
-    </span>
+    <p className={`inline-flex items-center gap-2.5 whitespace-nowrap ${className}`} aria-label={`Rated ${HERO_RATING.rating} out of 5 from ${HERO_RATING.count}`}>
+      <span className="flex gap-[2px] text-amber-400" aria-hidden>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <svg key={i} viewBox="0 0 24 24" className="h-[0.95rem] w-[0.95rem] lg:h-4 lg:w-4" fill="currentColor">
+            <path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
+          </svg>
+        ))}
+      </span>
+      <span className="text-[0.95rem] font-bold leading-none text-cream lg:text-base" aria-hidden>{HERO_RATING.rating}</span>
+      <span className="h-3.5 w-px bg-cream/25" aria-hidden />
+      <span className="text-[0.8rem] font-medium leading-none text-cream/60 lg:text-sm" aria-hidden>{HERO_RATING.count}</span>
+    </p>
   );
 }

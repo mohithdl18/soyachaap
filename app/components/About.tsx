@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { SIGNATURES } from "../config";
-import { Arrow, VegMark, linkProps } from "./ui";
+import { OrderOnlineButton, VegMark } from "./ui";
 
 const FACTS = [
   { big: "2021", small: "Serving chaap since" },
@@ -20,32 +19,21 @@ export default function About() {
           <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-chaap-red">
             <span className="h-px w-8 bg-chaap-red" /> Our story
           </p>
-          <h2 className="font-display text-[clamp(2.8rem,9vw,6rem)] uppercase leading-[0.95]">
+          <h2 className="font-display text-[clamp(2.5rem,7.5vw,4.75rem)] uppercase leading-[0.98]">
             Soya chaap,
             <br />
             <span className="text-chaap-red">done properly.</span>
           </h2>
           <div className="mt-7 max-w-xl space-y-4 text-[clamp(1rem,1.2vw,1.15rem)] leading-relaxed text-char/75">
             <p>
-              Since 2021 we&apos;ve been cooking fresh, homestyle North Indian food around one star: soya chaap. A vegetarian
-              alternative to meat that&apos;s high in protein and big on flavour.
+              Since 2021 we&apos;ve been cooking fresh, homestyle North Indian food built around one dish: soya chaap. A
+              vegetarian alternative to meat that&apos;s high in protein and big on flavour.
             </p>
             <p>
-              Alongside the chaap you&apos;ll find gourmet mushrooms and paneer, all charred on the tandoor for the smoky, grilled
-              taste vegetarians rarely get. Vegan and Jain (no onion, no garlic) versions are on the menu, portions are generous,
-              and there&apos;s a garden to sit in when you dine with us in Arakere.
+              Alongside our signature chaap, you&apos;ll find mushrooms and paneer, charred in the same tandoor. We make vegan
+              and Jain (no onion, no garlic) versions too, so everyone at the table is sorted. Portions are generous, and if
+              you&apos;re eating in at Arekere, there&apos;s a garden to sit in.
             </p>
-          </div>
-
-          <div className="mt-8">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-char/50">House favourites</p>
-            <ul className="flex flex-wrap gap-2">
-              {SIGNATURES.map((d) => (
-                <li key={d} className="rounded-full border border-char/15 bg-white/60 px-3.5 py-1.5 text-sm font-semibold text-char/80">
-                  {d}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-char/15 pt-8">
@@ -57,13 +45,7 @@ export default function About() {
             ))}
           </dl>
 
-          <a
-            {...linkProps}
-            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-char px-7 py-4 font-display text-lg uppercase tracking-wide text-cream transition-colors hover:bg-chaap-red"
-          >
-            Taste it tonight
-            <Arrow className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-          </a>
+          <OrderOnlineButton size="lg" className="mt-10" />
         </div>
 
         {/* photos */}

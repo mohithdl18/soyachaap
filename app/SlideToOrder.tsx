@@ -74,11 +74,11 @@ export default function SlideToOrder() {
       ref={track}
       role="button"
       tabIndex={0}
-      aria-label="Slide to order now"
+      aria-label="Order online"
       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && complete()}
       onClick={(e) => { if (e.target === track.current && !done) complete(); }}
       className="slider-glow relative w-full touch-none select-none overflow-hidden rounded-full bg-chaap-red outline-none focus-visible:ring-4 focus-visible:ring-cream/60"
-      style={{ padding: PAD, height: "clamp(3.9rem, 9dvh, 4.5rem)" }}
+      style={{ padding: PAD, height: "clamp(3.3rem, 7.8dvh, 4.1rem)" }}
     >
       {/* inner bevel: soft top light + bottom shade */}
       <div className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,.22),inset_0_-10px_20px_-12px_rgba(0,0,0,.35)]" />
@@ -94,7 +94,7 @@ export default function SlideToOrder() {
         className="pointer-events-none absolute inset-y-0 flex items-center justify-center"
         style={{ left: PAD + size.thumb, right: PAD, opacity: done ? 0 : Math.max(0, 1 - p * 1.6), transition: dragging ? "none" : "opacity .3s" }}
       >
-        <span className="slide-shimmer font-display text-[clamp(1rem,4.6vw,1.3rem)] uppercase tracking-[0.08em]">Slide to order</span>
+        <span className="slide-shimmer font-display text-[clamp(1rem,4.6vw,1.3rem)] uppercase tracking-[0.08em]">Order Online</span>
         <svg viewBox="0 0 24 24" className="ml-2 h-4 w-4 text-cream/60" fill="none" aria-hidden>
           <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

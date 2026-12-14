@@ -5,7 +5,7 @@ import { OPEN_IN_NEW_TAB, ORDER_URL } from "./config";
 
 /**
  * Laptop/desktop only (≥1024px + a real mouse):
- *  - replaces the system cursor with the spinning "Order now" badge
+ *  - replaces the system cursor with the spinning "Order online" badge
  *  - a click anywhere on the page opens the order site
  */
 export default function OrderCursor() {
@@ -47,7 +47,7 @@ export default function OrderCursor() {
         pos.x = e.clientX;
         pos.y = e.clientY;
       }
-      // the "Order now" badge only shows over the landing section
+      // the "Order online" badge only shows over the landing section
       const t = e.target as HTMLElement;
       setVisible(!!t.closest("[data-click-order]"));
       setOverLink(!!t.closest("a, button"));
@@ -103,7 +103,7 @@ export default function OrderCursor() {
             <path id="cursor-circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
           </defs>
           <text className="fill-cream font-display text-[19px] uppercase tracking-[0.28em]">
-            <textPath href="#cursor-circ">Order now · Hot off the tandoor ·</textPath>
+            <textPath href="#cursor-circ">Order online · Hot off the tandoor ·</textPath>
           </text>
         </svg>
         <svg viewBox="0 0 24 24" fill="none" className="relative h-1/4 w-1/4 transition-transform duration-300" style={{ transform: overLink ? "rotate(0deg)" : "rotate(-45deg)" }}>

@@ -13,27 +13,27 @@ const SHOTS = [
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="relative bg-char px-5 py-20 text-cream lg:px-[6vw] lg:py-28">
+    <section id="gallery" className="relative bg-cream px-5 py-20 text-char lg:px-[6vw] lg:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-10 flex flex-col gap-4 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-chaap-red">
               <span className="h-px w-8 bg-chaap-red" /> Gallery
             </p>
-            <h2 className="font-display text-[clamp(2.8rem,9vw,6rem)] uppercase leading-[0.95]">
+            <h2 className="font-display text-[clamp(2.5rem,7.5vw,4.75rem)] uppercase leading-[0.98]">
               Hot off
               <br />
               the <span className="text-chaap-red">coals.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-[clamp(1rem,1.2vw,1.1rem)] leading-relaxed text-cream/65">
+          <p className="max-w-sm text-[clamp(1rem,1.2vw,1.1rem)] leading-relaxed text-char/65">
             Fire, smoke and a whole lot of chaap. Tap any photo to order what you see.
           </p>
         </div>
 
         <div className="grid grid-flow-dense auto-rows-[clamp(9rem,26vw,11rem)] grid-cols-2 gap-3 lg:auto-rows-[15vw] lg:grid-cols-4 lg:gap-4">
           {SHOTS.map((s) => (
-            <a key={s.src} {...linkProps} className={`group relative overflow-hidden rounded-[1.25rem] bg-char-2 lg:rounded-[1.6rem] ${s.span}`}>
+            <a key={s.src} {...linkProps} className={`group relative overflow-hidden rounded-[1.25rem] bg-char-2 text-cream lg:rounded-[1.6rem] ${s.span}`}>
               <Image
                 src={s.src}
                 alt={s.alt}

@@ -2,25 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { OPEN_IN_NEW_TAB, ORDER_URL, WHATSAPP_URL } from "../config";
+import { OrderOnlineButton, WhatsAppOrderButton } from "./ui";
 
 const LINKS = [
   { href: "#about", label: "About" },
+  { href: "#must-try", label: "Must Try" },
   { href: "#gallery", label: "Gallery" },
   { href: "#reviews", label: "Reviews" },
   { href: "#contact", label: "Contact" },
 ];
 
-const orderProps = { href: ORDER_URL, ...(OPEN_IN_NEW_TAB ? { target: "_blank", rel: "noopener" } : {}) };
-
-function Chat({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="#fff" />
-      <path d="M9.3 7.8c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.4 1.9 2.6 2.5.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4.1.6-.2 1.6-1.3 2-1 .4-2.4.2-4.3-1.2-1.6-1.2-2.6-2.7-2.9-3.6-.4-1.1-.1-2.2.5-2.9.2-.3.5-.4.9-.4Z" fill="#25d366" />
-    </svg>
-  );
-}
 
 /**
  * Appears once the hero is mostly covered, so ordering is always one tap away.
@@ -53,38 +44,18 @@ export default function FloatingBar() {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]">
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-white transition-colors hover:bg-whatsapp-dark">
-              <Chat className="h-4 w-4" /> WhatsApp
-            </a>
-            <a {...orderProps} className="rounded-full bg-chaap-red px-5 py-2.5 text-cream transition-colors hover:bg-chaap-ember">
-              Order Online
-            </a>
+          <div className="flex items-center gap-2">
+            <WhatsAppOrderButton size="sm" />
+            <OrderOnlineButton size="sm" />
           </div>
         </nav>
       </header>
 
       {/* ── Mobile: bottom order bar ── */}
       <div className={`fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden ${motion} ${show ? "" : "translate-y-full"}`}>
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-char/85 p-1.5 shadow-[0_-8px_40px_-8px_rgba(0,0,0,.7)] backdrop-blur-xl">
-          <a
-            {...orderProps}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-chaap-red font-display text-lg uppercase tracking-wide text-cream active:scale-[.98]"
-          >
-            Order now
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
-              <path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener"
-            aria-label="Order on WhatsApp"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-whatsapp active:scale-95"
-          >
-            <Chat className="h-6 w-6" />
-          </a>
+        <div className="grid grid-cols-2 gap-1.5 rounded-full border border-white/10 bg-char/85 p-1.5 shadow-[0_-8px_40px_-8px_rgba(0,0,0,.7)] backdrop-blur-xl">
+          <OrderOnlineButton size="md" className="min-w-0" />
+          <WhatsAppOrderButton size="md" className="min-w-0" />
         </div>
       </div>
     </>

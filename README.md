@@ -3,14 +3,31 @@
 An order-first homepage for laptop and mobile. The first screen (hero) stays pinned while About, Gallery, Reviews and the footer slide up over it. Every part of the page pushes visitors to the ordering site.
 Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript.
 
-## 1. Fill in app/config.ts (do this first)
-Everything the restaurant needs to check lives in this one file:
-- `ORDER_URL`: the real ordering link (every order button points here)
-- `WHATSAPP_NUMBER`: digits only with country code, e.g. 919876543210
-- `ORDER_BENEFITS`, `PROOF`: the lines around the order button
-- `CONTACT`: phone, address, Google Maps link, opening hours
-- `SOCIAL`: Instagram etc. (leave "" to hide one)
-- `REVIEWS`, `GOOGLE_RATING`: paste REAL reviews only
+## 1. Settings: app/config.ts
+Everything the restaurant may want to change lives in this one file:
+- `SITE_URL`: the live domain (used for SEO, sitemap and share previews)
+- `ORDER_URL`: red "ORDER ONLINE" buttons. Switch to `https://order.thesoyachaapco.in` once that is live
+- `WHATSAPP_URL`: green "ORDER ON WHATSAPP" buttons (orders line +91 84310 00378)
+- `CONTACT`: call number (+91 82965 09493, calls only), address, map pin, hours
+- `FSSAI_LICENSE`: fill in the number to show it in the footer
+- `MUST_TRY`, `PERFECT_WITH`: dishes, tags and one-liners
+- `REVIEWS`, `RATINGS`, `HERO_RATING`: reviews and rating numbers
+
+### Offer line (no code change needed)
+The hero offer ("30% off your first order on WhatsApp") is controlled from Vercel:
+1. Vercel → Project → Settings → Environment Variables → add `NEXT_PUBLIC_HERO_OFFER`
+2. Value: any text to show that offer instead, or `off` to hide the line
+3. Deployments → latest → ⋯ → Redeploy (takes about a minute)
+Delete the variable to go back to the default offer.
+
+### Adding dish photos
+1. Put photos in `public/images/dishes/` (WebP or JPG, about 1200 px wide, landscape 4:3 works best)
+2. In `app/config.ts`, set the dish's `image`, e.g. `image: "/images/dishes/afghani-tikka.webp"`
+Cards without a photo show a styled placeholder. Gallery photos and captions are in `app/components/Gallery.tsx`.
+
+### Updating an existing copy of this project
+Unzip and copy the files **over** your existing project folder. Do not delete the folder first:
+your `.git` folder (Git history) is not in the zip and must stay where it is.
 
 ## 2. Run locally
 Needs Node.js 20.9 or newer (check with `node -v`).
@@ -50,6 +67,11 @@ git push -u origin main
 | `app/components/Hero.tsx` | First screen, mobile and laptop versions |
 | `app/components/HeroStage.tsx` | Pins the hero and dims it as sections cover it |
 | `app/components/About.tsx` | Our story section |
+| `app/components/MustTry.tsx` | Must Try dish cards + Perfect With row |
+| `app/components/RestaurantSchema.tsx` | Restaurant schema for Google |
+| `app/privacy/page.tsx`, `app/terms/page.tsx` | Privacy Policy and Terms pages |
+| `app/robots.ts`, `app/sitemap.ts` | /robots.txt and /sitemap.xml |
+| `app/opengraph-image.jpg` | 1200x630 share image (WhatsApp, Facebook, X) |
 | `app/components/Gallery.tsx` | Photo grid (add photos to the SHOTS list) |
 | `app/components/Reviews.tsx` | Review cards + Google reviews button |
 | `app/components/Footer.tsx` | Final order prompt, location, hours, contact, socials |
